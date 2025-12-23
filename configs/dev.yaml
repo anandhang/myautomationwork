@@ -1,0 +1,5 @@
+base_url: "https://example.com"
+browser: "chromium"
+headless: false
+timeout: 15000
+db_url: "postgresql://user:password@localhost:5432/testdb"

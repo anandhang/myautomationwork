@@ -1,0 +1,31 @@
+pipeline {
+    agent { docker { image 'python:3.11-slim' } }
+    
+    stages {
+        stage('Setup') {
+            steps {
+                sh 'pip install poetry'
+                sh 'poetry install'
+                sh 'poetry run playwright install --with-deps'
+            }
+        }
+        
+        stage('Test UI') {
+            steps {
+                sh 'poetry run pytest -m ui --alluredir=reports/allure/ui'
+            }
+        }
+        
+        stage('Test API') {
+            steps {
+                sh 'poetry run pytest -m api --alluredir=reports/allure/api'
+            }
+        }
+    }
+    
+    post {
+        always {
+            archiveArtifacts artifacts: 'reports/**/*', allowEmptyArchive: true
+        }
+    }
+}
